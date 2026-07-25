@@ -702,11 +702,23 @@
       for(const [dx,dy] of NB){ const g=gemAt(x+dx,y+dy); if(g && !gemTaken(g)) return true; } }
     return false;
   }
-  // TRUE standstill: no affordable move left anywhere. money/swords can always take some frontier tile,
-  // so they mean "not stuck"; pickaxe only counts if a gem is actually reachable.
+  // TRUE standstill: scan the actual frontier and confirm that at least one
+  // reachable tile can be paid for with the resource it requires.
   function stuck(){
-    if(money>0 || swords>0) return false;
     if(pickaxe>0 && hasReachableGem()) return false;
+    if(money<=0 && swords<=0) return true;
+
+    const checked=new Set();
+    for(const key of conquered){
+      const p=key.split(','), x=+p[0], y=+p[1];
+      for(const [dx,dy] of NB){
+        const nx=x+dx, ny=y+dy, nk=nx+','+ny;
+        if(checked.has(nk)) continue;
+        checked.add(nk);
+        if(!attackable(nx,ny)) continue;
+        if(isEnemyCell(nx,ny) ? swords>0 : money>0) return false;
+      }
+    }
     return true;
   }
   function finishTap(){ if(!gameOver && stuck()){ sync(); endGame(); } else sync(); }
