@@ -83,21 +83,21 @@
 
 <div id="intro"><div class="box">
   <h1>🏰 Infinite Castle</h1>
-  <p><b>Tap</b> adjacent land to expand your realm · <b>Hold</b> to auto-tap · <b>Drag</b> to pan<br>Plains cost <b>🪙 money</b>. Hidden <b>red enemy</b> lands cost <b>⚔️ swords</b>. Rainbow gems cost <b>⛏️ picks</b>.<br>Every square cleared pays money; taking an enemy region pays big. Buy swords &amp; picks with money — don't go broke!</p>
+  <p><b>Tap</b> adjacent land to expand your realm · <b>Hold</b> to auto-tap · <b>Drag</b> to pan<br>Plains cost <b>🟡 money</b>. Hidden <b>red enemy</b> lands cost <b>⚔️ swords</b>. Rainbow gems cost <b>⛏️ picks</b>.<br>Every square cleared pays money; taking an enemy region pays big. Buy swords &amp; picks with money — don't go broke!</p>
   <button id="play">Play</button>
   <p class="note">Your progress saves automatically. On <b>iPhone Safari</b>, Apple may clear it when you fully close the app — keep the tab open, or play in Chrome, to be safe.</p>
 </div></div>
 
 <div id="hud" class="panel">
-  <div class="ammo"><span id="money">100</span> <small>🪙 MONEY</small></div>
+  <div class="ammo"><span id="money">100</span> <small>🟡 MONEY</small></div>
   <div class="subres">⚔️ <b id="swords" class="sw">15</b> &nbsp;·&nbsp; ⛏️ <b id="pickaxe" class="pk">8</b></div>
   <div class="empire">Realm: <b id="empire">1</b> <small style="color:#8a94a5">tiles</small> · Regions: <b id="regions" style="color:#ffd35c">0</b></div>
   <div class="row"><span>Spent</span><b id="spent">0</b></div>
   <div class="row"><span>Earned</span><b id="earned">0</b></div>
   <div class="row"><span>Net</span><b id="net">0</b></div>
   <div class="shop">
-    <button id="buysword">⚔️ <span id="qsword">+5</span> <span class="money" id="pxsword">🪙20</span></button>
-    <button id="buypick">⛏️ <span id="qpick">+5</span> <span class="money" id="pxpick">🪙35</span></button>
+    <button id="buysword">⚔️ <span id="qsword">+5</span> <span class="money" id="pxsword">🟡20</span></button>
+    <button id="buypick">⛏️ <span id="qpick">+5</span> <span class="money" id="pxpick">🟡35</span></button>
   </div>
 </div>
 
@@ -116,7 +116,7 @@
 </div>
 
 <div id="help" class="panel">
-  <b>Tap</b> adjacent land to claim it &nbsp;·&nbsp; 🪙 plains &nbsp; ⚔️ enemy &nbsp; ⛏️ gems &nbsp;·&nbsp; <b>Hold</b> to auto-tap &nbsp;·&nbsp; <b>Drag</b> to pan &nbsp;·&nbsp; clear red regions for big money &nbsp;·&nbsp; don't run out of money
+  <b>Tap</b> adjacent land to claim it &nbsp;·&nbsp; 🟡 plains &nbsp; ⚔️ enemy &nbsp; ⛏️ gems &nbsp;·&nbsp; <b>Hold</b> to auto-tap &nbsp;·&nbsp; <b>Drag</b> to pan &nbsp;·&nbsp; clear red regions for big money &nbsp;·&nbsp; don't run out of money
 </div>
 
 <div id="over"><div class="box">
@@ -685,8 +685,8 @@
     const ps=document.getElementById('priceSword'), pp=document.getElementById('pricePick');
     if(ps && document.activeElement!==ps) ps.value = priceSword;   // don't clobber while typing
     if(pp && document.activeElement!==pp) pp.value = pricePick;
-    document.getElementById('pxsword').textContent = '🪙'+(priceSword*BUY_QTY);
-    document.getElementById('pxpick').textContent  = '🪙'+(pricePick*BUY_QTY);
+    document.getElementById('pxsword').textContent = '🟡'+(priceSword*BUY_QTY);
+    document.getElementById('pxpick').textContent  = '🟡'+(pricePick*BUY_QTY);
   }
 
   let _needT=0;
@@ -724,7 +724,7 @@
         for(const cc of gemCells(_gem)) conquered.add(cc[0]+','+cc[1]);
         const rw=gemReward(_gem); money+=rw; earned+=rw;
         const gcx=_gem.ax+(_gem.sz-1)/2, gcy=_gem.ay+(_gem.sz-1)/2;   // geometric centre (fractional)
-        floaters.push({x:gcx, y:gcy, txt:'💎 +'+rw+' 🪙', color:'#ffd35c', t:performance.now(), dur:2600, size:26});
+        floaters.push({x:gcx, y:gcy, txt:'💎 +'+rw+' 🟡', color:'#ffd35c', t:performance.now(), dur:2600, size:26});
       }
       return finishTap();
     }
@@ -735,9 +735,9 @@
       discovered.add(key);
       if(swords<=0){ needFloater(x,y,'⚔️'); return finishTap(); }
       swords--; spendFx(x,y,'-1 ⚔️','#ff8a8a');
-    } else {                              // plains → costs 🪙 MONEY
-      if(money<=0){ needFloater(x,y,'🪙'); return finishTap(); }
-      money--; spent++; spendFx(x,y,'-1 🪙','#ffd35c');
+    } else {                              // plains → costs 🟡 MONEY
+      if(money<=0){ needFloater(x,y,'🟡'); return finishTap(); }
+      money--; spent++; spendFx(x,y,'-1 🟡','#ffd35c');
     }
     const done = (taps.get(key)||0)+1;
     taps.set(key, done);
@@ -745,7 +745,7 @@
       const rw = rewardOf(x,y);           // every tile cleared pays a varying amount of money (under RTP)
       conquered.add(key); taps.delete(key);
       money += rw; earned += rw;
-      floaters.push({x,y,txt:'+'+rw+' 🪙', color:'#9be8b6', t:performance.now()});
+      floaters.push({x,y,txt:'+'+rw+' 🟡', color:'#9be8b6', t:performance.now()});
       const rk = regionOf(x,y);
       // ONLY enemy regions "clear" (yellow flash + big bonus). plains just get claimed, no fanfare.
       if(isEnemyRegion(rk) && !clearedSectors.has(rk) && regionFull(rk)){
@@ -753,7 +753,7 @@
         const bonus = Math.round(regionCost(rk) * (rtp/100) * regionFactor(rk) * ENEMY_BONUS);
         money += bonus; earned += bonus;
         const ctr = regionCentroid(rk);
-        floaters.push({x:ctr[0], y:ctr[1], txt:'⚔️ TERRITORY TAKEN  +'+bonus+' 🪙',
+        floaters.push({x:ctr[0], y:ctr[1], txt:'⚔️ TERRITORY TAKEN  +'+bonus+' 🟡',
           color:'#ffd35c', t:performance.now(), dur:2600, size:24});
         clearFx.push({t0:performance.now(), cells:regionCells(rk)});
       }
